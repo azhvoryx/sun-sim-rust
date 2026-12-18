@@ -1,15 +1,3 @@
-//! Render-target management + multi-pass bloom.
-//!
-//! Pass graph (all full-screen NDC quads, orientation-consistent end to end):
-//!   scene(full, depth) -> bright(half A) -> H/V blur x2 (half, tight glow)
-//!                      -> H/V blur x2 (quarter, wide glow)
-//!   composite: scene + tight + wide -> exposure -> ACES filmic -> dither -> screen
-//!
-//! macroquad 0.4.16: Texture2D / RenderTarget are refcounted, Clone-not-Copy
-//! handles with Drop-based GPU cleanup. There is no delete() / delete_render_target();
-//! dropping the pipeline releases its targets, and materials keep a texture alive
-//! only until the next set_texture() replaces the clone.
-
 use crate::shaders::Materials;
 use crate::sphere::{empty_mesh, make_vertex};
 use macroquad::models::{draw_mesh, Mesh};
@@ -126,9 +114,6 @@ impl PostPipeline {
         }
         s
     }
-
-    // No dispose(): dropping a PostPipeline drops its RenderTargets, and the
-    // refcounted textures are freed once the materials' clones are replaced.
 
     fn draw_quad(&self) {
         draw_mesh(&self.quad);

@@ -1,13 +1,3 @@
-//! True 3D prominences: plasma tubes that arc OUTSIDE the solar sphere,
-//! plus particles that flow along the same arcs entirely on the GPU.
-//!
-//! Particle attribute packing (no per-frame CPU updates):
-//!   position  = arc start direction A (unit)
-//!   normal    = vec4(arc end direction B, arc height h)
-//!   color0    = [seed, size, phase offset, intensity]
-//!   texcoord  = billboard corner (0..1)
-//! When A == B the particle becomes a radial "ember" escaping the corona.
-
 use crate::sphere::{empty_mesh, make_vertex, PI, TAU};
 use macroquad::models::Mesh;
 use macroquad::prelude::*;

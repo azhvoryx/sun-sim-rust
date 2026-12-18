@@ -1,7 +1,3 @@
-//! Procedural deep-space star field: thousands of tiny quads on a far shell.
-//! Brightness, size, color temperature, twinkle phase — all seeded per star.
-//! Twinkling runs entirely in the fragment shader (zero CPU work per frame).
-
 use crate::sphere::{empty_mesh, make_vertex, TAU};
 use macroquad::models::Mesh;
 use macroquad::prelude::*;
@@ -14,7 +10,6 @@ pub fn build_stars(count: usize) -> Mesh {
     let corners = [(-1.0f32, -1.0f32), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)];
 
     for _ in 0..count {
-        // Uniform random direction on the sphere.
         let z = gen_range(-1.0f32, 1.0);
         let a = gen_range(0.0f32, TAU);
         let r = (1.0 - z * z).max(0.0).sqrt();
@@ -28,7 +23,6 @@ pub fn build_stars(count: usize) -> Mesh {
         let t = dir.cross(up).normalize();
         let b = dir.cross(t);
 
-        // Mostly tiny + faint, a few larger + bright (power distributions).
         let size = 0.055 + gen_range(0.0f32, 1.0).powf(3.0) * 0.30;
         let bright = 0.10 + gen_range(0.0f32, 1.0).powf(2.4) * 0.92;
         let seed = gen_range(0.0f32, 1.0);

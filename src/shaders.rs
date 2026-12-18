@@ -1,13 +1,3 @@
-//! All GLSL sources (GLSL ES 100 — the dialect miniquad/macroquad's OpenGL
-//! backend accepts on desktop Linux) and every material + pipeline definition.
-//!
-//! Verified against macroquad 0.4.16:
-//!  - ShaderSource / UniformDesc / UniformType are miniquad types re-exported
-//!    through macroquad::miniquad.
-//!  - The vertex attribute `color0` uses VertexFormat::Byte4 (NOT normalized),
-//!    so it arrives in the shader as 0..255. Every read of color0 below is
-//!    divided by 255.0.
-
 use macroquad::material::{load_material, Material, MaterialParams};
 use macroquad::miniquad::{
     BlendFactor, BlendState, Comparison, CullFace, Equation, PipelineParams, ShaderSource,
@@ -25,10 +15,6 @@ pub struct Materials {
     pub blur: Material,
     pub composite: Material,
 }
-
-// ---------------------------------------------------------------------------
-// Shared procedural noise library (3D value noise, rotated-octave FBM, Worley)
-// ---------------------------------------------------------------------------
 
 const NOISE: &str = r#"
 float hash13(vec3 p){
@@ -231,10 +217,6 @@ void main(){
 }
 "#;
 
-// ---------------------------------------------------------------------------
-// Prominence tubes
-// ---------------------------------------------------------------------------
-
 const FLARE_VERT: &str = r#"#version 100
 attribute vec3 position;
 attribute vec2 texcoord;
@@ -299,10 +281,6 @@ void main(){
 }
 "#;
 
-// ---------------------------------------------------------------------------
-// GPU-animated plasma particles
-// ---------------------------------------------------------------------------
-
 const PARTICLE_VERT: &str = r#"#version 100
 attribute vec3 position;
 attribute vec2 texcoord;
@@ -355,10 +333,6 @@ void main(){
     gl_FragColor = vec4(col * I * 0.9, 1.0);
 }
 "#;
-
-// ---------------------------------------------------------------------------
-// Corona: rim shell + extended ray billboard
-// ---------------------------------------------------------------------------
 
 const SHELL_FRAG: &str = r#"#version 100
 precision highp float;
@@ -422,10 +396,6 @@ void main(){
     gl_FragColor = vec4(col * I * 0.8, 1.0);
 }
 "#;
-
-// ---------------------------------------------------------------------------
-// Post-processing: bright pass, separable gaussian blur, filmic composite
-// ---------------------------------------------------------------------------
 
 const POST_VERT: &str = r#"#version 100
 attribute vec3 position;
@@ -500,10 +470,6 @@ void main(){
     gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
 "#;
-
-// ---------------------------------------------------------------------------
-// Pipelines & material construction
-// ---------------------------------------------------------------------------
 
 fn opaque_pipeline() -> PipelineParams {
     PipelineParams {

@@ -1,6 +1,3 @@
-//! Shared geometry helpers + high-resolution UV sphere.
-//! Generated exactly once at startup; drawn by reference (no per-frame copies).
-
 use macroquad::models::Mesh;
 use macroquad::prelude::*;
 
@@ -24,8 +21,6 @@ pub fn make_vertex(position: Vec3, uv: Vec2, normal: Vec3, color: [u8; 4]) -> Ve
     }
 }
 
-/// Smooth UV sphere with outward normals and CCW-from-outside winding
-/// (front faces survive CullFace::Back under a standard RH GL projection).
 pub fn uv_sphere(radius: f32, slices: usize, stacks: usize) -> Mesh {
     let mut vertices = Vec::with_capacity((slices + 1) * (stacks + 1));
     let mut indices = Vec::with_capacity(slices * stacks * 6);
@@ -55,7 +50,7 @@ pub fn uv_sphere(radius: f32, slices: usize, stacks: usize) -> Mesh {
             let b = a + 1; // (i,   j+1)
             let c = a + row + 1; // (i+1, j+1)
             let d = a + row; // (i+1, j)
-                             // Verified: cross(b-a, c-a) points outward => CCW seen from outside.
+
             indices.extend_from_slice(&[a, b, c, a, c, d]);
         }
     }

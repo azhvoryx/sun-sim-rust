@@ -1,8 +1,3 @@
-//! Corona = tight fresnel rim shell (hugs the limb, animated streamers)
-//! + a large camera-facing billboard carrying the extended irregular rays.
-//! The billboard plane passes through the Sun's center, so the depth buffer
-//! naturally occludes everything inside the solar silhouette.
-
 use crate::sphere::{empty_mesh, make_vertex, uv_sphere};
 use macroquad::models::Mesh;
 use macroquad::prelude::*;

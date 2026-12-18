@@ -1,12 +1,3 @@
-//! SOL — photorealistic procedural Sun. Rust + Macroquad + GLSL, zero assets.
-//!
-//! Frame pipeline:
-//!   1. scene pass (depth-tested): stars -> opaque Sun -> additive flares,
-//!      particles, corona shell, corona billboard
-//!   2. multi-pass bloom (half + quarter resolution)
-//!   3. filmic composite to the window
-//!   4. screen-space HUD
-
 mod camera;
 mod corona;
 mod flares;
@@ -31,9 +22,7 @@ fn window_conf() -> macroquad::conf::Conf {
             sample_count: 4,
             ..Default::default()
         },
-        // Default is 10_000 verts / 5_000 indices per draw call, which silently
-        // truncates the ~25k-vert / ~147k-index Sun mesh (and the star field).
-        // Raise it so every mesh fits in a single draw call.
+
         draw_call_vertex_capacity: 65_536,
         draw_call_index_capacity: 200_000,
         ..Default::default()
