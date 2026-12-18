@@ -1,0 +1,16 @@
+[package]
+name = "sun_generator"
+version = "1.0.0"
+edition = "2021"
+description = "Photorealistic procedural 3D Sun - Rust + Macroquad + GPU shaders. No external assets."
+
+[dependencies]
+# Resolves the latest compatible 0.4.x (0.4.13+). All APIs used here
+# (ShaderSource::Glsl, Vertex.normal, render_target, delete_render_target)
+# are stable across the entire 0.4 series, including 0.4.16.
+macroquad = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
